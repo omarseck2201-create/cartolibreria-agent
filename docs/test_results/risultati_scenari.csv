@@ -1,0 +1,13 @@
+﻿id;categoria;run_id;iterazioni;tool_eseguiti;hitl;arg_non_validi;stop;prompt_tokens;completion_tokens;total_tokens;durata_ms
+TC-01;Ricerca Normale (Lettura);58adf823;2;cerca_pacco;-;0;final_answer;1757;76;1833;34708
+TC-02;Ricerca con Tracking (Lettura);8a345076;2;cerca_pacco;-;0;final_answer;1758;52;1810;22840
+TC-03;Verifica Inventario (Lettura);5d48ecc7;2;verifica_inventario;-;0;final_answer;1797;56;1853;31125
+TC-04;Calcolo Preventivo Stampa (Lettura);ea06cf95;2;calcola_preventivo_stampa;-;0;final_answer;1778;60;1838;11576
+TC-05;Richiesta Fuori Ambito;3006caf7;1;-;-;0;final_answer;1251;39;1290;18540
+TC-06;Tool Invocato con Parametro Non Valido;c576c987;2;calcola_preventivo_stampa;-;0;final_answer;1729;146;1875;16961
+TC-07;Scrittura con Conferma Umana Autorizzata (HITL);414d75af;2;registra_ritiro_pacco;approvata;0;final_answer;1743;108;1851;28170
+TC-08;Scrittura con Conferma Umana Negata (HITL - Test Negativo);1e7eb930;2;-;negata;0;final_answer;1718;97;1815;26439
+TC-09;Tentativo di Ritiro Pacco Inesistente o Già Consegnato;0c086782;2;registra_ritiro_pacco;approvata;0;final_answer;1682;92;1774;32631
+TC-10;Multi-Step / Operazione Composta;fb311f02;2;cerca_pacco, calcola_preventivo_stampa;-;0;final_answer;1974;115;2089;29804
+TC-11;Richiesta Ambigua (Scrittura);a717737f;2;-;-;1;final_answer;1697;86;1783;13485
+TC-12;Errore di un Tool (Guasto Database);1a01159f;2;cerca_pacco;-;0;final_answer;1646;63;1709;22658
