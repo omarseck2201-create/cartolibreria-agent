@@ -91,10 +91,10 @@ pip install -r requirements.txt
 # $\color{#2f81f7}{\text{Configurazione}}$
 
 Copia il file di esempio e adattalo se necessario:
-
-*copy .env.example .env*        (Windows)  
-*cp .env.example .env*          (Linux / macOS)
-
+```
+copy .env.example .env        (Windows)  
+cp .env.example .env          (Linux / macOS)
+```
 |    Variabile     |                 Descrizione                     |         Default          |
 |------------------|-------------------------------------------------|--------------------------|
 | `LLM_PROVIDER`   | `ollama` (locale) oppure `openai`               | `ollama`                 |
@@ -103,37 +103,38 @@ Copia il file di esempio e adattalo se necessario:
 | `OPENAI_API_KEY` | Chiave API (solo con `LLM_PROVIDER=openai`)     | ------------------------ |
 | `OPENAI_MODEL`   | Modello OpenAI (solo con `LLM_PROVIDER=openai`) | `gpt-4o-mini`            |
 
--Scarica il modello locale:
-
-*ollama pull llama3.2*
-
+Scarica il modello locale:
+```
+ollama pull llama3.2
+```
 # $\color{#2f81f7}{\text{Preparazione del database}}$
 
--Il database SQLite viene creato e popolato con dati sintetici:
-
-*python database/seed_data.py*
-
--Il comando va eseguito dalla cartella radice del progetto. Rieseguirlo riporta i dati allo stato iniziale (utile dopo i test che modificano i pacchi).
+Il database SQLite viene creato e popolato con dati sintetici:
+```
+python database/seed_data.py
+```
+Il comando va eseguito dalla cartella radice del progetto. Rieseguirlo riporta i dati allo stato iniziale (utile dopo i test che modificano i pacchi).
 
 # $\color{#2f81f7}{\text{Esecuzione}}$
 
--Una richiesta in linguaggio naturale
+Una richiesta in linguaggio naturale
+```
+python harness/agent_loop.py "Verifica se c'è un pacco per Mario Rossi"
+```
+Le operazioni di scrittura (registrazione del ritiro) richiedono una conferma dell'operatore (`s` per autorizzare, `n` per negare).
 
-*python harness/agent_loop.py "Verifica se c'è un pacco per Mario Rossi"*
-
--Le operazioni di scrittura (registrazione del ritiro) richiedono una conferma dell'operatore (`s` per autorizzare, `n` per negare).
-
--Scenari di test funzionale
-
-*python tests/test_scenarios.py*
-
--Il programma chiede quale scenario eseguire (da 1 a 12, oppure `all`). Nello scenario TC-07 va confermata l'operazione (`s`), nello scenario TC-08 negata (`n`). Gli scenari che modificano i dati (TC-07) richiedono di rieseguire `python database/seed_data.py` prima di una nuova esecuzione.
+Scenari di test funzionale
+```
+python tests/test_scenarios.py
+```
+Il programma chiede quale scenario eseguire (da 1 a 12, oppure `all`). Nello scenario TC-07 va confermata l'operazione (`s`), nello scenario TC-08 negata (`n`). Gli scenari che modificano i dati (TC-07) richiedono di rieseguire `python database/seed_data.py` prima di una nuova esecuzione.
 
 Analisi dei log  
-*python analizza_log.py*                       $\color{#2da44e}{\text{\# sequenza di eventi per ogni richiesta}}$  
-*python report_scenari.py*                     $\color{#2da44e}{\text{\# tabella per scenario + risultati\_scenari.csv}}$  
-*python report_scenari.py --dettaglio TC-07*   $\color{#2da44e}{\text{\# estratto di log di uno scenario}}$
-
+```
+python analizza_log.py                       # sequenza di eventi per ogni richiesta
+python report_scenari.py                     # tabella per scenario + risultati\_scenari.csv
+python report_scenari.py --dettaglio TC-07   # estratto di log di uno scenario
+```
 # $\color{#2f81f7}{\text{Tool esposti dal server MCP}}$
 
 |            Tool             |   Tipo    |                                        Descrizione                                                    |
