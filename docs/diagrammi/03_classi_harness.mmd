@@ -1,0 +1,54 @@
+classDiagram
+    class AgentHarness {
+        +int max_iterations
+        +run(user_request, scenario_id) str
+        -_end_run(stop_reason, iterations, totals, started_at)
+    }
+    class BaseLLMClient {
+        <<abstract>>
+        +str provider
+        +str model
+        +chat(messages, tools) LLMResponse
+    }
+    class OpenAICompatibleClient {
+        +chat(messages, tools) LLMResponse
+        -_to_openai_messages(messages)
+        -_to_openai_tools(tools)
+    }
+    class LLMResponse {
+        +str content
+        +List~ToolCall~ tool_calls
+        +TokenUsage usage
+    }
+    class ToolCall {
+        +str id
+        +str name
+        +str arguments
+    }
+    class TokenUsage {
+        +int prompt_tokens
+        +int completion_tokens
+        +int total_tokens
+    }
+    class AgentLogger {
+        +str run_id
+        +start_run() str
+        +log_step(step_data)
+    }
+    class Validation {
+        <<modulo>>
+        +validate_tool_arguments(schema, args) tuple
+    }
+    class ClientSession {
+        <<SDK MCP>>
+        +list_tools()
+        +call_tool(name, args)
+    }
+    AgentHarness --> BaseLLMClient : usa
+    AgentHarness --> AgentLogger : registra
+    AgentHarness ..> Validation : valida argomenti
+    AgentHarness --> ClientSession : chiama i tool
+    BaseLLMClient <|-- OpenAICompatibleClient
+    BaseLLMClient ..> LLMResponse : restituisce
+    LLMResponse "1" *-- "0..*" ToolCall
+    LLMResponse "1" *-- "1" TokenUsage

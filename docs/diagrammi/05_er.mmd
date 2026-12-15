@@ -1,0 +1,39 @@
+erDiagram
+    CORRIERE ||--o{ PACCHI : consegna
+    CORRIERE {
+        int id PK
+        enum name UK
+        string code_prefix
+        bool active
+    }
+    PACCHI {
+        int id PK
+        string tracking_code UK
+        int courier_id FK
+        string recipient_name
+        string recipient_phone
+        string shelf_location
+        enum status
+        datetime arrival_date
+        datetime pickup_date
+        string recipient_id_card
+        text notes
+    }
+    INVENTARIO_ARTICOLI {
+        int id PK
+        string sku UK
+        string name
+        enum category
+        float unit_price
+        int quantity_in_stock
+        int reorder_threshold
+        string location
+    }
+    TARIFFA_STAMPA {
+        int id PK
+        enum service_type
+        string paper_size
+        float base_price
+        float tier_discount_100
+        string description
+    }

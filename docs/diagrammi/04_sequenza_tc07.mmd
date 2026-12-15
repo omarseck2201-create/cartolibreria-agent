@@ -1,0 +1,24 @@
+sequenceDiagram
+    actor Op as Operatore
+    participant H as AgentHarness
+    participant L as Modello (Ollama)
+    participant S as Server MCP
+    participant D as Database
+    Op->>H: "Registra il ritiro del pacco AMZ-123456 con documento CA98765AA"
+    H->>S: list_tools()
+    S-->>H: nome, descrizione e schema dei 4 tool
+    loop fino a max_iterations
+        H->>L: chat(messaggi, tool)
+        L-->>H: richiesta registra_ritiro_pacco(tracking_code, recipient_id_card)
+        H->>H: valida gli argomenti sullo schema
+        H->>Op: richiesta di conferma (scrittura)
+        Op-->>H: "s"
+        H->>S: call_tool(registra_ritiro_pacco)
+        S->>D: cerca il pacco e aggiorna lo stato
+        D-->>S: pacco CONSEGNATO
+        S-->>H: risultato JSON (SUCCESSO)
+        H->>L: chat(messaggi + risultato del tool)
+        L-->>H: risposta finale in testo
+    end
+    H-->>Op: risposta finale
+    Note over H: ogni passo viene scritto nel log JSONL

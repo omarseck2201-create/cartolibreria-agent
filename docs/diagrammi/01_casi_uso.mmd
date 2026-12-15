@@ -1,0 +1,22 @@
+flowchart LR
+    OP(["Operatore del negozio"])
+    subgraph SIS["Sistema Cartolibreria Agent"]
+        UC1(["Cercare un pacco in giacenza"])
+        UC2(["Verificare la giacenza di un articolo"])
+        UC3(["Calcolare un preventivo di stampa"])
+        UC4(["Registrare il ritiro di un pacco"])
+        UC5(["Confermare o negare la scrittura"])
+        UC6(["Consultare i log di esecuzione"])
+    end
+    LLM(["Modello linguistico (Ollama)"])
+    OP --- UC1
+    OP --- UC2
+    OP --- UC3
+    OP --- UC4
+    OP --- UC5
+    OP --- UC6
+    UC4 -. "«include»" .-> UC5
+    UC1 --- LLM
+    UC2 --- LLM
+    UC3 --- LLM
+    UC4 --- LLM

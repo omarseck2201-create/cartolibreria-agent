@@ -1,0 +1,54 @@
+classDiagram
+    class MCPServer {
+        +tool()
+        +run()
+    }
+    class ServerCartolibreria {
+        <<modulo server.py>>
+        +cerca_pacco(query) str
+        +verifica_inventario(item_name) str
+        +calcola_preventivo_stampa(service_type, pages, paper_size) str
+        +registra_ritiro_pacco(tracking_code, recipient_id_card, notes) str
+        -_simula_guasto(nome_tool)
+    }
+    class Courier {
+        +int id
+        +CourierName name
+        +str code_prefix
+        +bool active
+    }
+    class Parcel {
+        +int id
+        +str tracking_code
+        +str recipient_name
+        +str recipient_phone
+        +str shelf_location
+        +ParcelStatus status
+        +datetime arrival_date
+        +datetime pickup_date
+        +str recipient_id_card
+        +str notes
+    }
+    class InventoryItem {
+        +int id
+        +str sku
+        +str name
+        +InventoryCategory category
+        +float unit_price
+        +int quantity_in_stock
+        +int reorder_threshold
+        +str location
+    }
+    class PrintTariff {
+        +int id
+        +PrintServiceType service_type
+        +str paper_size
+        +float base_price
+        +float tier_discount_100
+        +str description
+    }
+    ServerCartolibreria ..> MCPServer : registra i tool con @mcp.tool()
+    ServerCartolibreria ..> Parcel : legge e scrive
+    ServerCartolibreria ..> InventoryItem : legge
+    ServerCartolibreria ..> PrintTariff : legge
+    Courier "1" --> "0..*" Parcel : consegna
